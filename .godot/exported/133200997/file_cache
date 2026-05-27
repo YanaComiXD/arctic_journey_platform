@@ -1,0 +1,16 @@
+res://scenes/levels/level_01.tscn::504a1f8440d28d251059904900ac30a3::1779880907::res://.godot/exported/133200997/export-fceca31d6515568d74a4e74de975536e-level_01.scn
+res://scenes/levels/level_02.tscn::0b19cd01d93790d330b0405a3e364634::1779880907::res://.godot/exported/133200997/export-33b5b7bd63769efdd1b107911accaa53-level_02.scn
+res://scenes/levels/level_03.tscn::0f27d6d515ecab1b477175759b5f5e19::1779880908::res://.godot/exported/133200997/export-ba496988f2a6e8d755f7ab5c1ce455b2-level_03.scn
+res://scenes/door.tscn::3629573abf3bfb5b1967d8b8d70c61f7::1779812929::res://.godot/exported/133200997/export-3370694a3d56567dea5c3bf0058a536d-door.scn
+res://scenes/enemy.tscn::b4b5329cfa19cbf2386c6eda668a8e48::1779571255::res://.godot/exported/133200997/export-a930820ec0ab16db6719aff4daa500f9-enemy.scn
+res://scenes/hud.tscn::43bc14b1ab084d08b56e10eab292a55b::1779624612::res://.godot/exported/133200997/export-38bf74ff262409a94a41206b2b776d33-hud.scn
+res://scenes/item.tscn::d0756d43f355d9d48c053d631cc3c32f::1779630304::res://.godot/exported/133200997/export-bce8ba26930a3804a4f301fada3dc3fc-item.scn
+res://scenes/lvl_base.tscn::8c58f0f9f3bb926b030674c187a1510e::1779884354::res://.godot/exported/133200997/export-16e32b298455f0419b17129a8ac6d612-lvl_base.scn
+res://scenes/main.tscn::2e4a85b19569717fcf3393c723d9e0a2::1779630410::res://.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn
+res://scenes/moving_platform.tscn::ad1cf946c676256942cd06f24c2ab03e::1779817335::res://.godot/exported/133200997/export-f4272c60ccbaad2634497cd720aa7d56-moving_platform.scn
+res://scenes/player.tscn::e497d238a27b70e7bbc81fa4c477fb47::1779880702::res://.godot/exported/133200997/export-234fb6894ec6226e856ab7f825500d3d-player.scn
+res://scenes/title_screen.tscn::4b00901b83a423ecbd9c481c8ae956e4::1779880910::res://.godot/exported/133200997/export-c315eff7b5f8a8ce1d6c4c72650ddc19-title_screen.scn
+res://scenes/win.tscn::08b439c7b84f572e00cc792c73f6af51::1779881037::res://.godot/exported/133200997/export-e41299e7d84cfbe18855bcc85300cd13-win.scn
+res://scenes/jump.tscn::e867e40f21ec3f27f70bcd277d855f50::1779877367::res://.godot/exported/133200997/export-628f76b61cf7417a53f14f2c18b0a530-jump.scn
+res://addons/virtual_joystick/test/test.tscn::60299157fb2f850aa88796735369d4c0::1779833190::res://.godot/exported/133200997/export-65fc1102b221e3c86f8828aab5faf636-test.scn
+res://addons/virtual_joystick/virtual_joystick_scene.tscn::7bea1114d23f6e058bffeb0ba1f1bc81::1779877339::res://.godot/exported/133200997/export-4fefb2d1c978e429fe9cfeba8aa59129-virtual_joystick_scene.scn

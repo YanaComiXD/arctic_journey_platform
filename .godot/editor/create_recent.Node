@@ -1,0 +1,14 @@
+AudioStreamPlayer
+CanvasLayer
+TouchScreenButton
+TileMapLayer
+Node2D
+Area2D
+CollisionShape2D
+Sprite2D
+CPUParticles2D
+Timer
+AnimationPlayer
+Label
+TextureRect
+Control

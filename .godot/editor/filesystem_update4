@@ -1,0 +1,12 @@
+res://addons/virtual_joystick/virtual_joystick_scene.tscn
+res://addons/virtual_joystick/virtual_joystick.gd
+res://scenes/player.tscn
+res://scripts/player.gd
+res://scenes/lvl_base.tscn
+res://scripts/lvl_base.gd
+res://scenes/levels/level_03.tscn
+res://scenes/jump.tscn
+res://scenes/levels/level_01.tscn
+res://scenes/levels/level_02.tscn
+res://scenes/title_screen.tscn
+res://scenes/win.tscn
