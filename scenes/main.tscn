@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://04y8l5cqp5co"]
+
+[ext_resource type="Script" uid="uid://boq6bln0mexvr" path="res://scripts/main.gd" id="1_o5qli"]
+
+[node name="Main" type="Node" unique_id=669910743]
+script = ExtResource("1_o5qli")

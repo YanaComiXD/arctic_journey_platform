@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dw2kqsjt0tq6a"]
+
+[ext_resource type="Script" uid="uid://cbuqp55qf7lfj" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://cw1vt2qlprqsp" path="res://assets/enemy.png" id="2_4ra3w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5uy6h"]
+size = Vector2(31, 53)
+
+[sub_resource type="Animation" id="Animation_c4w8v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_md0e3"]
+resource_name = "death"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [4, 8]
+}
+
+[sub_resource type="Animation" id="Animation_xwavj"]
+resource_name = "walk"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nenq2"]
+_data = {
+&"RESET": SubResource("Animation_c4w8v"),
+&"death": SubResource("Animation_md0e3"),
+&"walk": SubResource("Animation_xwavj")
+}
+
+[node name="Enemy" type="CharacterBody2D" unique_id=670584804 groups=["enemies"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_md0e3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=927010722]
+texture = ExtResource("2_4ra3w")
+hframes = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1481222923]
+position = Vector2(5.5, 3.5)
+shape = SubResource("RectangleShape2D_5uy6h")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=552562344]
+root_node = NodePath("../CollisionShape2D")
+libraries/ = SubResource("AnimationLibrary_nenq2")
+autoplay = &"walk"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

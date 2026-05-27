@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://4jp8b7aj7b5i"]
+
+[ext_resource type="Script" uid="uid://htw6nf1td7k3" path="res://scripts/lvl_base.gd" id="1_sxj0f"]
+[ext_resource type="Texture2D" uid="uid://bgoklndu1cn3t" path="res://assets/alltiles.png" id="2_34rns"]
+[ext_resource type="Texture2D" uid="uid://b1knwft4mgtar" path="res://assets/background back.png" id="2_bf05t"]
+[ext_resource type="Texture2D" uid="uid://bhn8jeteg8mwf" path="res://assets/spires.png" id="3_bf05t"]
+[ext_resource type="Texture2D" uid="uid://bnfdctc3vadks" path="res://assets/background front.png" id="3_fb0o6"]
+[ext_resource type="Texture2D" uid="uid://dry7g0c7dngcc" path="res://assets/items.png" id="4_sxj0f"]
+[ext_resource type="PackedScene" uid="uid://i28q32q3sfff" path="res://scenes/player.tscn" id="5_lcga4"]
+[ext_resource type="Texture2D" uid="uid://ylt771vqg1v" path="res://assets/stairs.png" id="7_lcga4"]
+[ext_resource type="PackedScene" uid="uid://bbhsak2bn4oii" path="res://scenes/hud.tscn" id="8_fb0o6"]
+[ext_resource type="PackedScene" uid="uid://sccr8t5a11oi" path="res://scenes/jump.tscn" id="11_upkot"]
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="12_t8rn5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1cf5t"]
+texture = ExtResource("2_34rns")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, -0.31100464, -16, 0.31100464)
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, -0.31100464, -16, 0.31100464)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_upkot"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_1cf5t")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t8rn5"]
+texture = ExtResource("3_bf05t")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 8.397133, -16, 7.7751236)
+1:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -7.1531105, 16, -8.397129, 16, 16, -16, 16)
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_8gtpo"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_t8rn5")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fb0o6"]
+texture = ExtResource("4_sxj0f")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "door"
+1:0/0 = 0
+1:0/0/custom_data_0 = "door"
+0:1/0 = 0
+0:1/0/custom_data_0 = "diamond"
+1:1/0 = 0
+1:1/0/custom_data_0 = "fish"
+
+[sub_resource type="TileSet" id="TileSet_34rns"]
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "type"
+custom_data_layer_0/type = 4
+sources/3 = SubResource("TileSetAtlasSource_fb0o6")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_upkot"]
+texture = ExtResource("7_lcga4")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "ladder"
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_t8rn5"]
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "special"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("TileSetAtlasSource_upkot")
+
+[node name="LvlBase" type="Node2D" unique_id=2100798959]
+script = ExtResource("1_sxj0f")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=482042243]
+
+[node name="Parallax2D" type="Parallax2D" parent="Node2D" unique_id=368902262]
+scroll_scale = Vector2(0.2, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax2D" unique_id=1460106749]
+position = Vector2(0, -261)
+scale = Vector2(4, 4)
+texture = ExtResource("2_bf05t")
+centered = false
+
+[node name="Parallax2D2" type="Parallax2D" parent="Node2D" unique_id=1776536711]
+scroll_scale = Vector2(0.6, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax2D2" unique_id=618769941]
+position = Vector2(0, -261)
+scale = Vector2(4, 4)
+texture = ExtResource("3_fb0o6")
+centered = false
+
+[node name="World" type="TileMapLayer" parent="." unique_id=1858995196]
+tile_set = SubResource("TileSet_upkot")
+rendering_quadrant_size = 32
+physics_quadrant_size = 32
+
+[node name="Danger" type="TileMapLayer" parent="." unique_id=113227469]
+tile_set = SubResource("TileSet_8gtpo")
+
+[node name="Items" type="TileMapLayer" parent="." unique_id=1382366757]
+enabled = false
+tile_set = SubResource("TileSet_34rns")
+
+[node name="Special" type="TileMapLayer" parent="." unique_id=793700171]
+enabled = false
+tile_set = SubResource("TileSet_t8rn5")
+
+[node name="Player" parent="." unique_id=1107202358 instance=ExtResource("5_lcga4")]
+position = Vector2(-48, 96)
+scale = Vector2(0.5, 0.5)
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=194308136]
+position = Vector2(-48, 96)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=598439598]
+
+[node name="HUD" parent="CanvasLayer" unique_id=624673605 instance=ExtResource("8_fb0o6")]
+
+[node name="Ladders" type="Area2D" parent="." unique_id=1407279892]
+collision_layer = 8
+collision_mask = 2
+
+[node name="Jump" parent="." unique_id=1607636438 instance=ExtResource("11_upkot")]
+
+[node name="Joystick" type="CanvasLayer" parent="." unique_id=169635986]
+
+[node name="Virtual Joystick" parent="Joystick" unique_id=1752203820 instance=ExtResource("12_t8rn5")]
+offset_left = 9.0
+offset_top = -303.0
+offset_right = 309.0
+offset_bottom = -3.0
+
+[connection signal="score_changed" from="." to="CanvasLayer/HUD" method="update_score"]
+[connection signal="died" from="Player" to="." method="_on_player_died"]
+[connection signal="life_changed" from="Player" to="CanvasLayer/HUD" method="update_life"]
+[connection signal="body_entered" from="Ladders" to="Player" method="_on_ladders_body_entered"]
+[connection signal="body_exited" from="Ladders" to="Player" method="_on_ladders_body_exited"]
+[connection signal="say_jump" from="Jump" to="Player" method="_on_jump_say_jump"]

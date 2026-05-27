@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://i28q32q3sfff"]
+
+[ext_resource type="Script" uid="uid://bitv5gat4nd73" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://ghph3eectfeu" path="res://assets/player.png" id="2_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://b7s3vhnh3mr2a" path="res://assets/sounds/hurt.mp3" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://c7t3pre88qqe5" path="res://assets/sounds/jump.mp3" id="4_dqkch"]
+
+[sub_resource type="Animation" id="Animation_dqkch"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [15]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("dead:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_qhqgy"]
+resource_name = "climb"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [20, 23]
+}
+
+[sub_resource type="Animation" id="Animation_g2els"]
+resource_name = "died"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("dead:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 3]
+}
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+resource_name = "hurt"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 3]
+}
+
+[sub_resource type="Animation" id="Animation_tuyoq"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [10, 13]
+}
+
+[sub_resource type="Animation" id="Animation_fjrip"]
+resource_name = "jump"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [5, 8]
+}
+
+[sub_resource type="Animation" id="Animation_smehm"]
+resource_name = "run"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [15, 18]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ur7pv"]
+_data = {
+&"RESET": SubResource("Animation_dqkch"),
+&"climb": SubResource("Animation_qhqgy"),
+&"died": SubResource("Animation_g2els"),
+&"hurt": SubResource("Animation_qlg0r"),
+&"idle": SubResource("Animation_tuyoq"),
+&"jump": SubResource("Animation_fjrip"),
+&"run": SubResource("Animation_smehm")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+radius = 15.0
+height = 58.0
+
+[sub_resource type="Gradient" id="Gradient_g2els"]
+offsets = PackedFloat32Array(0.0062189056, 1)
+colors = PackedColorArray(0.25882354, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Player" type="CharacterBody2D" unique_id=1107202358]
+position = Vector2(-1, 0)
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2108754687]
+position = Vector2(1, -31)
+texture = ExtResource("2_qhqgy")
+hframes = 24
+frame = 15
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1352872301]
+libraries/ = SubResource("AnimationLibrary_ur7pv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=327079005]
+position = Vector2(1, -29)
+shape = SubResource("CapsuleShape2D_g2els")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=393595337]
+position = Vector2(1.5, -29)
+zoom = Vector2(2.5, 2.5)
+
+[node name="dead" type="Sprite2D" parent="." unique_id=1267734364]
+visible = false
+position = Vector2(0, -31)
+texture = ExtResource("2_qhqgy")
+hframes = 24
+
+[node name="Dust" type="CPUParticles2D" parent="." unique_id=1494600321]
+position = Vector2(-2, 0)
+rotation = -1.5707964
+emitting = false
+amount = 20
+lifetime = 0.45
+one_shot = true
+speed_scale = 2.0
+explosiveness = 0.7
+emission_shape = 3
+emission_rect_extents = Vector2(1, 6)
+gravity = Vector2(0, 0)
+initial_velocity_max = 10.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_g2els")
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=1492346742]
+stream = ExtResource("3_qhqgy")
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=1581541402]
+stream = ExtResource("4_dqkch")
+volume_db = -20.0

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://sccr8t5a11oi"]
+
+[ext_resource type="Script" uid="uid://cc6exfwyllm7m" path="res://scripts/jump.gd" id="1_k6wkk"]
+[ext_resource type="Texture2D" uid="uid://cqj2lxd55ckb3" path="res://assets/joystick jump.png" id="2_4j1h2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i7tcc"]
+size = Vector2(50, 50)
+
+[node name="Jump" type="CanvasLayer" unique_id=1953100916]
+script = ExtResource("1_k6wkk")
+
+[node name="jump" type="TouchScreenButton" parent="." unique_id=269016595]
+position = Vector2(896, 392)
+scale = Vector2(2, 2)
+texture_normal = ExtResource("2_4j1h2")
+shape = SubResource("RectangleShape2D_i7tcc")
+
+[connection signal="released" from="jump" to="." method="_on_jump_released"]
